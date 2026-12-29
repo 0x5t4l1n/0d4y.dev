@@ -3,10 +3,10 @@ import { site } from "@/data/site";
 
 export const dynamic = "force-static";
 
-// The /_snapshots/ rule repeats the one the mirror already publishes on this domain.
+// Mirrored pages point search engines at their originals, so neither form of the copies is crawled.
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/", disallow: "/_snapshots/" },
+    rules: { userAgent: "*", allow: "/", disallow: ["/_snapshots/", "/copies/"] },
     sitemap: `${site.url}/sitemap.xml`,
   };
 }

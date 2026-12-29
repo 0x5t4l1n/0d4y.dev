@@ -1,8 +1,8 @@
 import data from "./mirror.json";
 
 /**
- * online: the mirror hostname answers. snapshot: the hostname does not answer, but the stored copy is served
- * from `snapshotBase`. offline: neither works. planned: listed only.
+ * online: the mirror hostname answers. snapshot: the hostname does not answer, but the stored copy opens
+ * from `copyBase`. offline: neither works. planned: listed only.
  */
 export type MirrorStatus = "online" | "snapshot" | "offline" | "planned";
 
@@ -21,7 +21,10 @@ export type MirrorEntry = {
 type MirrorConfig = {
   /** true: the browser replaces the recorded statuses with the ones at `statusUrl`. false: only this file counts. */
   live: boolean;
+  /** The files exactly as crawled. The checksums cover these. */
   snapshotBase: string;
+  /** The same pages with their addresses changed so they open in a browser. */
+  copyBase: string;
   statusUrl: string;
   checkedAt: string;
   entries: MirrorEntry[];
@@ -38,12 +41,12 @@ export const overall = (statuses: MirrorStatus[]): Overall => {
   return active.some((s) => s === "online" || s === "snapshot") ? "degraded" : "offline";
 };
 
-export const snapshotUrl = (entry: MirrorEntry) => `${mirror.snapshotBase}/${entry.host}/`;
-export const manifestUrl = (entry: MirrorEntry) => `${snapshotUrl(entry)}mirror-manifest.json`;
+export const copyUrl = (entry: MirrorEntry) => `${mirror.copyBase}/${entry.host}/`;
+export const manifestUrl = (entry: MirrorEntry) => `${mirror.snapshotBase}/${entry.host}/mirror-manifest.json`;
 
 /** The address that works right now. */
 export const mirrorUrl = (entry: MirrorEntry, status: MirrorStatus) =>
-  status === "online" ? `https://${entry.host}/` : snapshotUrl(entry);
+  status === "online" ? `https://${entry.host}/` : copyUrl(entry);
 
 export const verifyCommand = (entry: MirrorEntry) =>
   `curl -s ${manifestUrl(entry)} | jq -rj '[.files|to_entries[]|"\\(.key) \\(.value)"]|join("\\n")' | sha256sum`;

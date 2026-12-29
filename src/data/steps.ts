@@ -1,4 +1,4 @@
-import { mirror, snapshotUrl } from "./mirror";
+import { copyUrl, mirror } from "./mirror";
 
 /** What the mirror does, one step per character of the name. Source: docs/ARCHITECTURE.md in 0d4y-mirror. */
 export const steps = [
@@ -18,12 +18,12 @@ export const steps = [
     glyph: "4",
     name: "Store",
     text: "The files are kept read-only. A sync that lost over a tenth of its pages is not published.",
-    link: { label: "Open a stored copy", href: snapshotUrl(mirror.entries[0]) },
+    link: { label: "Open a stored copy", href: copyUrl(mirror.entries[0]) },
   },
   {
     glyph: "y",
     name: "Point back",
     text: "Each copy names its original, so readers and search engines know which one came first.",
-    link: { label: "Read the policies", href: "https://0d4y.dev/policies/" },
+    link: { label: "Read the policies", href: "/policies/" },
   },
 ];

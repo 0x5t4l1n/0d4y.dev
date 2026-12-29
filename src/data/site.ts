@@ -26,7 +26,7 @@ export const contacts = ["support@0d4y.dev"];
 export const mirrorService = [
   { label: "Status report", text: "The last check of every mirror host and its original.", href: "https://0d4y.dev/status/" },
   { label: "How it works", text: "Architecture, sync schedule and guardrails.", href: "https://0d4y.dev/docs/" },
-  { label: "Policies", text: "What gets mirrored, and what never does.", href: "https://0d4y.dev/policies/" },
-  { label: "Content removal", text: "How to have a copy taken down.", href: "https://0d4y.dev/removal/" },
+  { label: "Policies", text: "What gets mirrored, and what never does.", href: "/policies/" },
+  { label: "Content removal", text: "How to have a copy taken down.", href: "/removal/" },
   { label: "RSS feed", text: "New mirrors as they are added.", href: "https://0d4y.dev/feed.xml" },
 ];

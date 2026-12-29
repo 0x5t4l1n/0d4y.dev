@@ -9,7 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/` },
     { url: `${site.url}/tools/` },
     { url: `${site.url}/mirror/`, lastModified: lastSync || undefined },
-    // Pages the mirror repository publishes on the same domain.
     { url: `${site.url}/policies/` },
     { url: `${site.url}/removal/` },
   ];
