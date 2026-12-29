@@ -278,7 +278,7 @@ export function Home() {
               <li key={step.name} className="step" data-on={i === at || undefined}>
                 <h3>{step.name}</h3>
                 <p className="step-text">{step.text}</p>
-                <Link className="button" href={step.link.href}><Roll>{step.link.label}</Roll></Link>
+                <a className="button" href={step.link.href}><Roll>{step.link.label}</Roll></a>
               </li>
             ))}
           </ol>
