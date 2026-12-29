@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 // Refreshes src/data/mirror.json from the 0d4y-mirror registry, its snapshot manifests and its status check.
+// MIRROR_SNAPSHOTS points at a folder of freshly crawled snapshots. The publish workflow sets it, because the checksums on the page
+// must belong to the copies published with it, not to the ones that are live while it builds.
 // Top-level settings in mirror.json are kept. Read-only towards the mirror: it only sends GET requests.
 import { readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 
 const FILE = new URL("../src/data/mirror.json", import.meta.url);
 const REGISTRY = "https://raw.githubusercontent.com/0x5t4l1n/0d4y-mirror/main/config/mirrors.json";
@@ -12,13 +15,18 @@ const getJson = async (url) => {
   return res.json();
 };
 
+const readManifest = async (host) =>
+  process.env.MIRROR_SNAPSHOTS
+    ? JSON.parse(await readFile(join(process.env.MIRROR_SNAPSHOTS, host, "mirror-manifest.json"), "utf8"))
+    : getJson(`${config.snapshotBase}/${host}/mirror-manifest.json`);
+
 const config = JSON.parse(await readFile(FILE, "utf8"));
 const [registry, report] = await Promise.all([getJson(REGISTRY), getJson(config.statusUrl)]);
 const answered = new Map(report.mirrors.map((m) => [m.mirror_host, m.mirror.ok]));
 
 const entries = await Promise.all(
   registry.mirrors.map(async (m) => {
-    const manifest = await getJson(`${config.snapshotBase}/${m.mirror_host}/mirror-manifest.json`).catch((error) => {
+    const manifest = await readManifest(m.mirror_host).catch((error) => {
       console.warn(`no manifest for ${m.mirror_host}: ${error.message}`);
       return null;
     });
