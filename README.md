@@ -36,7 +36,7 @@ or with reduced motion get the SVG.
 gh workflow run site.yml -R 0x5t4l1n/0d4y-mirror
 ```
 
-This site only claims `/`, `/tools/`, `/mirror/`, `/policies/`, `/removal/`, `/fonts/`, `/404/`, `/_not-found/`, `/_next/`, `/models/`, `404.html`, `robots.txt`, `sitemap.xml`,
+This site only claims `/`, `/tools/`, `/mirror/`, `/policies/`, `/removal/`, `/fonts/`, `/404/`, `/_not-found/`, `/_next/`, `/models/`, `/hira/` (logo images used in Hira emails), `404.html`, `robots.txt`, `sitemap.xml`,
 `icon.svg` and `og.png`. Never add a route named `_snapshots`, `status`, `copies`, `docs`, `assets` or `.well-known`: the mirror
 publishes those, and its Worker reads its files from `https://0d4y.dev/_snapshots`.
 
